@@ -1,5 +1,4 @@
-
-name: Android APK Build
+ Android APK Build
 
 on:
   workflow_dispatch:
