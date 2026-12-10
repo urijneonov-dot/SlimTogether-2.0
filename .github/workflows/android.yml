@@ -27,7 +27,7 @@ jobs:
       - name: Build APK
         run: |
           GRADLEW=$(find . -type f -name gradlew | head -n 1)
-          
+          if [ -z "$GRADLEW" ]; then
             echo "gradlew not found"
             exit 1
           fi
