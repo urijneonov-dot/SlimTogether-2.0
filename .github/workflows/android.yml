@@ -24,7 +24,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-              - name: Build APK
+      - name: Build APK
         run: |
           GRADLEW=$(find project -name gradlew -type f | head -n 1)
           if [ -z "$GRADLEW" ]; then
