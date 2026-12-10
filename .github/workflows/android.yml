@@ -24,11 +24,26 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Build APK
+              - name: Build APK
         run: |
-          cd project
-          chmod +x gradlew
+          GRADLEW=$(find project -name gradlew -type f | head -n 1)
+          if [ -z "$GRADLEW" ]; then
+            echo "gradlew not found"
+            exit 1
+          fi
+          chmod +x "$GRADLEW"
+          cd "$(dirname "$GRADLEW")"
           ./gradlew assembleDebug
+        
+          
+        
+        
+          
+          
+      
+        
+          
+    
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
