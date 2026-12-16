@@ -20,7 +20,7 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir -p project
-          unzip -o SlimTogether-2.0-Full-Project.zip -d project
+          unzip -o SlimTogether-2.1-International-Project.zip -d project
           test -f project/settings.gradle
           test -f project/app/build.gradle
 
