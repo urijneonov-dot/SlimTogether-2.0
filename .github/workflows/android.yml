@@ -19,8 +19,9 @@ jobs:
 
       - name: Extract Android project
         run: |
+          test -f SlimTogether-2.0-Full-Project.zip
           mkdir -p project
-          unzip -o SlimTogether-2.1-International-Project.zip -d project
+          unzip -o SlimTogether-2.0-Full-Project.zip -d project
           test -f project/settings.gradle
           test -f project/app/build.gradle
 
@@ -48,6 +49,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: SlimTogether-2.0-APK
+          name: SlimTogether-2.1-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
